@@ -139,16 +139,6 @@ def generate(output,min_count=10,max_pages=5,max_error_fraction=.15):
         if os.path.exists(tmp): os.unlink(tmp)
     print(f"Wrote {len(rows)} vehicles to {output}")
 
-if __name__=="__main__":
-    logging.basicConfig(level=logging.INFO)
-    p=argparse.ArgumentParser()
-    p.add_argument("--output",type=Path,default=Path("public/vehicles.csv"))
-    p.add_argument("--min-count",type=int,default=10)
-    p.add_argument("--max-pages",type=int,default=5)
-    args=p.parse_args()
-    generate(args.output,args.min_count,args.max_pages)
-
-
 def publish_meta():
     import io
     stage=Path("staging/vehicles.csv")
